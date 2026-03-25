@@ -1,124 +1,160 @@
-/* Reset some default styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker</title>
 
-/* Body styling */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to right, #e6f0f3, #f9fcff);
-    min-height: 100vh;
-}
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-/* Main container */
-.container {
-    max-width: 750px;
-    margin: 50px auto;
-    padding: 25px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-}
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #e6f0f3, #f9fcff);
+            min-height: 100vh;
+        }
 
-/* Heading */
-h1 {
-    text-align: center;
-    color: #1f6f78;
-    margin-bottom: 20px;
-}
+        .container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
 
-/* Labels */
-label {
-    display: block;
-    margin-top: 10px;
-    font-weight: 600;
-    color: #333;
-}
+        h1 {
+            text-align: center;
+            color: #1f6f78;
+            margin-bottom: 20px;
+        }
 
-/* Inputs and textarea */
-input,
-textarea,
-select {
-    width: 100%;
-    padding: 12px;
-    margin-top: 6px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    font-size: 14px;
-    transition: 0.2s ease;
-}
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #333;
+        }
 
-/* Focus effect */
-input:focus,
-textarea:focus,
-select:focus {
-    border-color: #1f6f78;
-    outline: none;
-    box-shadow: 0 0 5px rgba(31, 111, 120, 0.2);
-}
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
 
-/* Button styling */
-button {
-    width: 100%;
-    padding: 12px;
-    background: #1f6f78;
-    color: #fff;
-    font-size: 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1f6f78;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
 
-/* Button hover */
-button:hover {
-    background: #155e63;
-}
+        button:hover {
+            background: #155e63;
+        }
 
-/* Button disabled (for loading state) */
-button:disabled {
-    background: #999;
-    cursor: not-allowed;
-}
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f7f8;
+            border-left: 5px solid #1f6f78;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            min-height: 100px;
+        }
 
-/* Output box */
-#output {
-    margin-top: 20px;
-    padding: 15px;
-    background: #f0f7f8;
-    border-left: 5px solid #1f6f78;
-    border-radius: 6px;
-    font-size: 14px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    min-height: 100px;
-}
+        .disclaimer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
 
-/* Loading text style */
-.loading {
-    color: #888;
-    font-style: italic;
-}
+<body>
 
-/* Disclaimer */
-.disclaimer {
-    margin-top: 15px;
-    font-size: 12px;
-    color: #777;
-    text-align: center;
-}
+<div class="container">
+    <h1>Symptom Checker</h1>
 
-/* Responsive design */
-@media (max-width: 600px) {
-    .container {
-        margin: 20px;
-        padding: 15px;
+    <label>Age</label>
+    <input type="number" id="age">
+
+    <label>Gender</label>
+    <select id="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <label>Symptoms</label>
+    <textarea id="symptoms" placeholder="Enter symptoms..."></textarea>
+
+    <label>Duration</label>
+    <input type="text" id="duration" placeholder="e.g. 2 days">
+
+    <button onclick="analyze()">Check Symptoms</button>
+
+    <div id="output">Your result will appear here...</div>
+
+    <div class="disclaimer">
+        This is not medical advice. Consult a doctor for proper diagnosis.
+    </div>
+</div>
+
+<script>
+function analyze() {
+    const age = document.getElementById("age").value;
+    const gender = document.getElementById("gender").value;
+    const symptoms = document.getElementById("symptoms").value;
+    const duration = document.getElementById("duration").value;
+
+    const output = document.getElementById("output");
+
+    if (!age || !gender || !symptoms || !duration) {
+        output.innerText = "Please fill all fields.";
+        return;
     }
 
-    h1 {
-        font-size: 20px;
-    }
+    output.innerText = "Analyzing symptoms...";
+
+    // Fake response (replace later with API)
+    setTimeout(() => {
+        output.innerText =
+`Possible Conditions:
+- Viral Infection: Common with general symptoms like fatigue or fever
+- Stress or Fatigue: Can cause body discomfort and low energy
+
+Severity Level: Moderate
+Symptoms are present but not immediately dangerous based on input.
+
+Recommended Next Steps:
+- Monitor symptoms for 1–2 days
+- Consult a doctor if symptoms worsen
+
+Precautions:
+- Stay hydrated
+- Get proper rest
+
+Important Disclaimer:
+This is for educational purposes only. Consult a medical professional if needed.`;
+    }, 1000);
 }
+</script>
+
+</body>
+</html>
