@@ -1,0 +1,124 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #e6f0f3, #f9fcff);
+    min-height: 100vh;
+}
+
+/* Main container */
+.container {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #1f6f78;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs and textarea */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+/* Focus effect */
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #1f6f78;
+    outline: none;
+    box-shadow: 0 0 5px rgba(31, 111, 120, 0.2);
+}
+
+/* Button styling */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1f6f78;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Button hover */
+button:hover {
+    background: #155e63;
+}
+
+/* Button disabled (for loading state) */
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+/* Output box */
+#output {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f0f7f8;
+    border-left: 5px solid #1f6f78;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    min-height: 100px;
+}
+
+/* Loading text style */
+.loading {
+    color: #888;
+    font-style: italic;
+}
+
+/* Disclaimer */
+.disclaimer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+}
