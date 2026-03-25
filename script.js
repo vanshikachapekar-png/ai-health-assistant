@@ -85,34 +85,35 @@ Recommendations:
 
 Precautions:
 `;
-
-
-    try {
-        const response = await fetch(
-            "https://api-inference.huggingface.co/models/google/flan-t5-large",
-            {
-                method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${API_KEY}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    inputs: prompt
-                })
-            }
-        );
-
-        const data = await response.json();
-
-        // Hugging Face response format
-        const result = data[0]?.generated_text || "No response from model.";
-
-        outputDiv.innerText = result;
-
-    } catch (error) {
-        console.error(error);
-        outputDiv.innerText = "❌ Error fetching AI response.";
+const response = await fetch(
+    "https://api-inference.huggingface.co/models/google/flan-t5-large",
+    {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${API_KEY}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            inputs: prompt
+        })
     }
+);
 
+const data = await response.json();
+
+// Handle loading / error
+if (data.error) {
+    outputDiv.innerText = "⏳ Model is loading... click again in a few seconds.";
     button.disabled = false;
+    return;
+}
+
+// Safe extraction
+const result =
+    data?.[0]?.generated_text ||
+    data?.generated_text ||
+    "⚠️ No response from AI.";
+
+outputDiv.innerText = result;
+
 });
