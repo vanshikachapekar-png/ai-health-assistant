@@ -1,15 +1,27 @@
-/* Reset some default styles */
+/* Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Body styling */
+/* BODY with 3 merged medical images */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to right, #e6f0f3, #f9fcff);
+
+    background:
+        linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)),
+        url("https://images.unsplash.com/photo-1588776814546-ec7e2c7f9b02"),
+        url("https://images.unsplash.com/photo-1579154204601-01588f351e67"),
+        url("https://images.unsplash.com/photo-1580281658629-02c0e2d1c7f1");
+
+    background-blend-mode: overlay;
+    background-size: cover, cover, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
     min-height: 100vh;
+    color: #ffd700;
 }
 
 /* Main container */
@@ -17,16 +29,20 @@ body {
     max-width: 750px;
     margin: 50px auto;
     padding: 25px;
-    background: #ffffff;
+
+    background: rgba(0, 0, 0, 0.85);
     border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+    backdrop-filter: blur(8px);
 }
 
 /* Heading */
 h1 {
     text-align: center;
-    color: #1f6f78;
+    color: #ffd700;
     margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
 }
 
 /* Labels */
@@ -34,10 +50,10 @@ label {
     display: block;
     margin-top: 10px;
     font-weight: 600;
-    color: #333;
+    color: #ffd700;
 }
 
-/* Inputs and textarea */
+/* Inputs */
 input,
 textarea,
 select {
@@ -45,8 +61,13 @@ select {
     padding: 12px;
     margin-top: 6px;
     margin-bottom: 15px;
+
     border-radius: 6px;
-    border: 1px solid #ccc;
+    border: 1px solid #444;
+
+    background: #111;
+    color: #ffd700;
+
     font-size: 14px;
     transition: 0.2s ease;
 }
@@ -55,32 +76,39 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-    border-color: #1f6f78;
+    border-color: #ffd700;
     outline: none;
-    box-shadow: 0 0 5px rgba(31, 111, 120, 0.2);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
 }
 
-/* Button styling */
+/* Button */
 button {
     width: 100%;
     padding: 12px;
-    background: #1f6f78;
-    color: #fff;
+
+    background: #ffd700;
+    color: #000;
+
     font-size: 16px;
+    font-weight: bold;
+
     border: none;
     border-radius: 6px;
     cursor: pointer;
+
     transition: 0.3s ease;
 }
 
-/* Button hover */
+/* Hover */
 button:hover {
-    background: #155e63;
+    background: #ffcc00;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
 }
 
-/* Button disabled (for loading state) */
+/* Disabled */
 button:disabled {
-    background: #999;
+    background: #555;
+    color: #aaa;
     cursor: not-allowed;
 }
 
@@ -88,18 +116,23 @@ button:disabled {
 #output {
     margin-top: 20px;
     padding: 15px;
-    background: #f0f7f8;
-    border-left: 5px solid #1f6f78;
+
+    background: rgba(255, 215, 0, 0.08);
+    border-left: 5px solid #ffd700;
+
     border-radius: 6px;
     font-size: 14px;
     line-height: 1.6;
+
     white-space: pre-wrap;
     min-height: 100px;
+
+    color: #ffd700;
 }
 
-/* Loading text style */
+/* Loading */
 .loading {
-    color: #888;
+    color: #aaa;
     font-style: italic;
 }
 
@@ -107,11 +140,11 @@ button:disabled {
 .disclaimer {
     margin-top: 15px;
     font-size: 12px;
-    color: #777;
+    color: #bbb;
     text-align: center;
 }
 
-/* Responsive design */
+/* Responsive */
 @media (max-width: 600px) {
     .container {
         margin: 20px;
